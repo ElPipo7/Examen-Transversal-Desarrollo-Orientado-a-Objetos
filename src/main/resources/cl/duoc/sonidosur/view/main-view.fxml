@@ -6,7 +6,7 @@
 
 <!-- Ajusta fx:controller al paquete real de tu proyecto -->
 
-<BorderPane prefHeight="900.0" prefWidth="1100.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.sonidosur.controller.MainController">
+<BorderPane prefHeight="900.0" prefWidth="1100.0" styleClass="root-pane" stylesheets="@css/estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.sonidosur.controller.MainController">
 
     <!-- ============ ARRIBA: título ============ -->
     <top>

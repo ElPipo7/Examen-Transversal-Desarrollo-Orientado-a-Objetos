@@ -1,0 +1,232 @@
+/* ================= FONDO Y TIPOGRAFÍA GENERAL ================= */
+.root-pane {
+    -fx-background-color: #11141A;
+    -fx-font-family: "Segoe UI", "Roboto", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* ================= BARRA SUPERIOR (TÍTULO) ================= */
+.barra-titulo {
+    -fx-background-color: linear-gradient(to right, #0A0D12, #151C28);
+    -fx-border-color: #00B4D8;
+    -fx-border-width: 0 0 2 0;
+}
+
+.titulo {
+    -fx-text-fill: #F8F9FA;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-text-fill: #00B4D8;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* ================= PANELES Y SECCIONES (RF6) ================= */
+.panel {
+    -fx-background-color: #161A22;
+    -fx-border-color: #262C3A;
+    -fx-border-width: 0 1 0 0;
+}
+
+.seccion {
+    -fx-background-color: #1C212B;
+    -fx-padding: 10;
+    -fx-background-radius: 6;
+    -fx-border-color: #2C3444;
+    -fx-border-radius: 6;
+}
+
+/* Cuando una sección específica está deshabilitada según el tipo (RF6) */
+.seccion:disabled {
+    -fx-opacity: 0.42;
+    -fx-background-color: #14171F;
+    -fx-border-color: #1E232E;
+}
+
+/* ================= ETIQUETAS Y CAMPOS DE TEXTO ================= */
+.label {
+    -fx-text-fill: #DCE2EC;
+}
+
+.estado {
+    -fx-text-fill: #48CAE4;
+    -fx-font-weight: bold;
+}
+
+.text-field {
+    -fx-background-color: #222834;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #7B869A;
+    -fx-border-color: #353E50;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6 8 6 8;
+}
+
+.text-field {
+    -fx-border-color: #00B4D8;
+    -fx-background-color: #272E3D;
+}
+
+.text-field:disabled {
+    -fx-opacity: 0.55;
+}
+
+/* ================= LISTAS DESPLEGABLES (COMBOBOX) ================= */
+.combo-box {
+    -fx-background-color: #222834;
+    -fx-border-color: #353E50;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.combo-box {
+    -fx-border-color: #00B4D8;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #FFFFFF;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #1C212B;
+    -fx-border-color: #00B4D8;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: #1C212B;
+    -fx-text-fill: #E0E6ED;
+    -fx-padding: 6 10 6 10;
+}
+
+.combo-box-popup .list-view .list-cell:hover,
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: #0077B6;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* ================= BOTONES ================= */
+.button {
+    -fx-background-color: #283040;
+    -fx-text-fill: #F1FAEE;
+    -fx-background-radius: 5;
+    -fx-border-color: #3A455B;
+    -fx-border-radius: 5;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #343F54;
+    -fx-border-color: #00B4D8;
+}
+
+.boton-principal {
+    -fx-background-color: #00B4D8;
+    -fx-text-fill: #0A0D12;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+}
+
+.boton-principal:hover {
+    -fx-background-color: #48CAE4;
+}
+
+.boton-peligro {
+    -fx-background-color: #D62828;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: #E63946;
+}
+
+/* ================= TABLAS (TABLEVIEW) ================= */
+.table-view {
+    -fx-background-color: #181D26;
+    -fx-border-color: #2B3344;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #0D1017;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: #262C3A;
+    -fx-border-width: 0 1 1 0;
+    -fx-padding: 6 4 6 4;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #00B4D8;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #181D26;
+    -fx-border-color: #222834;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-row-cell {
+    -fx-background-color: #1D232E;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #252E3D;
+}
+
+.table-row-cell {
+    -fx-background-color: #005F87;
+}
+
+.table-cell {
+    -fx-text-fill: #F1FAEE;
+    -fx-alignment: CENTER-LEFT;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #7B869A;
+}
+
+/* ================= SEPARADORES ================= */
+.separator .line {
+    -fx-border-color: #283040;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ================= BARRA INFERIOR DE ESTADO Y ALERTAS (C7) ================= */
+.barra-estado {
+    -fx-background-color: #0A0D12;
+    -fx-border-color: #262C3A;
+    -fx-border-width: 1 0 0 0;
+}
+
+.mensaje {
+    -fx-font-weight: bold;
+}
+
+.mensaje-ok {
+    -fx-text-fill: #48CAE4;
+    -fx-font-weight: bold;
+}
+
+.mensaje-error {
+    -fx-text-fill: #FF595E;
+    -fx-font-weight: bold;
+}
+
+.resumen {
+    -fx-text-fill: #90E0EF;
+    -fx-font-weight: bold;
+}
