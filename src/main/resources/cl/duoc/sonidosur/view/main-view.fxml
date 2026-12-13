@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Ajusta fx:controller al paquete real de tu proyecto -->
+
+<BorderPane prefHeight="900.0" prefWidth="1100.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.sonidosur.controller.MainController">
+
+    <!-- ============ ARRIBA: título ============ -->
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="barra-titulo">
+            <padding>
+                <Insets bottom="14.0" left="20.0" right="20.0" top="14.0" />
+            </padding>
+            <children>
+                <Label styleClass="titulo" text="SonidoSur · Arriendo de equipos" />
+            </children>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox prefWidth="340.0" spacing="8.0" styleClass="panel">
+            <padding>
+                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+            </padding>
+            <children>
+
+                <Label styleClass="subtitulo" text="Datos generales" />
+
+                <GridPane hgap="10.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Código" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtCodigo" promptText="EQ-SON0001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Marca" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtMarca" promptText="Ej: JBL" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Modelo" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtModelo" promptText="Ej: PRX815" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <ComboBox fx:id="cmbTipo" maxWidth="1.7976931348623157E308" onAction="#onTipoSeleccionado" promptText="Seleccionar tipo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                        <Label text="Días de arriendo" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                        <TextField fx:id="txtDias" promptText="1 a 30" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                        <Label text="Cliente" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                        <ComboBox fx:id="cmbCliente" maxWidth="1.7976931348623157E308" promptText="Seleccionar cliente" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                        <Label text="Estado" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                        <ComboBox fx:id="cmbEstado" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+                    </children>
+                    <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                    </rowConstraints>
+                </GridPane>
+
+                <Separator />
+
+                <VBox fx:id="boxSonido" spacing="8.0" styleClass="seccion">
+                    <children>
+                        <Label styleClass="subtitulo" text="Datos de sonido" />
+                        <GridPane hgap="10.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Potencia (W)" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtPotencia" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Tipo de sistema" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbTipoSistema" maxWidth="1.7976931348623157E308" promptText="Seleccionar" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+                    </children>
+                </VBox>
+
+                <Separator />
+
+                <VBox fx:id="boxIluminacion" spacing="8.0" styleClass="seccion">
+                    <children>
+                        <Label styleClass="subtitulo" text="Datos de iluminacion" />
+                        <GridPane hgap="10.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Cant. focos" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtFocos" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Tipo de luz" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbTipoLuz" maxWidth="1.7976931348623157E308" promptText="Seleccionar" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+                    </children>
+                </VBox>
+
+                <Separator />
+
+                <VBox fx:id="boxVideo" spacing="8.0" styleClass="seccion">
+                    <children>
+                        <Label styleClass="subtitulo" text="Datos de video" />
+                        <GridPane hgap="10.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Resolucion" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <ComboBox fx:id="cmbResolucion" maxWidth="1.7976931348623157E308" promptText="Seleccionar" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Pulgadas" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtPulgadas" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+                    </children>
+                </VBox>
+
+                <Separator />
+
+                <FlowPane hgap="8.0" vgap="8.0">
+                    <children>
+                        <Button fx:id="btnAgregar" onAction="#Agregar" styleClass="boton-principal" text="Agregar" />
+                        <Button fx:id="btnModificar" onAction="#Modificar" text="Modificar" />
+                        <Button fx:id="btnEliminar" onAction="#Eliminar" styleClass="boton-peligro" text="Eliminar" />
+                        <Button fx:id="btnLimpiar" onAction="#Limpiar" text="Limpiar" />
+                    </children>
+                </FlowPane>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+            </padding>
+            <children>
+                <Label styleClass="subtitulo" text="Equipos registrados" />
+            <TextField fx:id="txtBuscar" promptText="Buscar por modelo, codigo o cliente..." />
+                <TableView fx:id="tblEquipos" minHeight="180.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" prefWidth="95.0" text="Código" />
+                        <TableColumn fx:id="colMarca" prefWidth="105.0" text="Marca" />
+                        <TableColumn fx:id="colModelo" prefWidth="105.0" text="Modelo" />
+                        <TableColumn fx:id="colTipo" prefWidth="115.0" text="Tipo" />
+                        <TableColumn fx:id="colCliente" prefWidth="135.0" text="Cliente" />
+                        <TableColumn fx:id="colDias" prefWidth="55.0" text="Días" />
+                        <TableColumn fx:id="colEstado" prefWidth="105.0" text="Estado" />
+                        <TableColumn fx:id="colValor" prefWidth="105.0" text="Valor arriendo" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Button fx:id="btnCalibrar" onAction="#Calibrar" text="Calibrar" />
+                    </children>
+                </HBox>
+
+                <Separator />
+
+                <Label styleClass="subtitulo" text="Nuevo cliente" />
+
+                <GridPane hgap="10.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="130.0" prefWidth="140.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+                        <ColumnConstraints minWidth="60.0" prefWidth="70.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="RUT" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtRutCliente" promptText="12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Teléfono" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtTelefonoCliente" promptText="912345678" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                        <Label text="Nombre o razón social" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtNombreCliente" promptText="Nombre completo o razón social" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Correo" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtCorreoCliente" promptText="nombre@correo.cl" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                    </children>
+                    <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                    </rowConstraints>
+                </GridPane>
+
+                <HBox alignment="CENTER_RIGHT">
+                    <children>
+                        <Button fx:id="btnAgregarCliente" onAction="#AgregarCliente" styleClass="boton-principal" text="Agregar cliente" />
+                    </children>
+                </HBox>
+
+                <Separator />
+
+                <Label styleClass="subtitulo" text="Clientes registrados" />
+
+                <TableView fx:id="tblClientes" minHeight="120.0" prefHeight="160.0">
+                    <columns>
+                        <TableColumn fx:id="colCliRut" prefWidth="100.0" text="RUT" />
+                        <TableColumn fx:id="colCliNombre" prefWidth="200.0" text="Nombre o razón social" />
+                        <TableColumn fx:id="colCliTelefono" prefWidth="100.0" text="Teléfono" />
+                        <TableColumn fx:id="colCliCorreo" prefWidth="180.0" text="Correo" />
+                        <TableColumn fx:id="colCliCantidad" prefWidth="90.0" text="N° equipos" />
+                        <TableColumn fx:id="colCliDescuento" prefWidth="90.0" text="Descuento" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Button fx:id="btnVerEquiposCliente" onAction="#VerEquiposCliente" text="Ver equipos del cliente" />
+                        <Button fx:id="btnVerTodos" onAction="#VerTodos" text="Ver todos los equipos" />
+                        <Button fx:id="btnEliminarCliente" onAction="#EliminarCliente" styleClass="boton-peligro" text="Eliminar cliente" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+
+    <!-- ============ ABAJO: mensajes y resumen ============ -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="barra-estado">
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+            </padding>
+            <children>
+                <Label fx:id="lblMensaje" styleClass="mensaje" HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblResumenCliente" styleClass="resumen" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>
