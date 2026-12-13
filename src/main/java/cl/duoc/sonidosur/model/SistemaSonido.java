@@ -1,11 +1,5 @@
 package cl.duoc.sonidosur.model;
 
-/**
- * SistemaSonido.
- * <p>
- * Costo del arriendo: base diaria de $25.000; se suman $8.000 diarios si la potencia supera los 1.500 W
- * y $10.000 diarios adicionales si es de tipo Line Array.
- */
 public class SistemaSonido extends EquipoAudiovisual implements ICalibrable {
 
     public static final String TIPO = "Sistema de Sonido";

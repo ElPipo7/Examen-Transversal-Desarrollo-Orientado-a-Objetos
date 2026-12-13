@@ -1,11 +1,9 @@
-/* ================= FONDO Y TIPOGRAFÍA GENERAL ================= */
 .root-pane {
     -fx-background-color: #11141A;
     -fx-font-family: "Segoe UI", "Roboto", Arial, sans-serif;
     -fx-font-size: 13px;
 }
 
-/* ================= BARRA SUPERIOR (TÍTULO) ================= */
 .barra-titulo {
     -fx-background-color: linear-gradient(to right, #0A0D12, #151C28);
     -fx-border-color: #00B4D8;
@@ -24,7 +22,6 @@
     -fx-font-weight: bold;
 }
 
-/* ================= PANELES Y SECCIONES (RF6) ================= */
 .panel {
     -fx-background-color: #161A22;
     -fx-border-color: #262C3A;
@@ -39,14 +36,12 @@
     -fx-border-radius: 6;
 }
 
-/* Cuando una sección específica está deshabilitada según el tipo (RF6) */
 .seccion:disabled {
     -fx-opacity: 0.42;
     -fx-background-color: #14171F;
     -fx-border-color: #1E232E;
 }
 
-/* ================= ETIQUETAS Y CAMPOS DE TEXTO ================= */
 .label {
     -fx-text-fill: #DCE2EC;
 }
@@ -75,7 +70,6 @@
     -fx-opacity: 0.55;
 }
 
-/* ================= LISTAS DESPLEGABLES (COMBOBOX) ================= */
 .combo-box {
     -fx-background-color: #222834;
     -fx-border-color: #353E50;
@@ -109,7 +103,6 @@
     -fx-text-fill: #FFFFFF;
 }
 
-/* ================= BOTONES ================= */
 .button {
     -fx-background-color: #283040;
     -fx-text-fill: #F1FAEE;
@@ -147,7 +140,6 @@
     -fx-background-color: #E63946;
 }
 
-/* ================= TABLAS (TABLEVIEW) ================= */
 .table-view {
     -fx-background-color: #181D26;
     -fx-border-color: #2B3344;

@@ -77,6 +77,8 @@ public class MainController {
 
     private EquipoAudiovisual equipoEnEdicion;
 
+
+    // INICIAR
     @FXML
     public void initialize() {
         configurarTablaEquipos();
@@ -119,6 +121,7 @@ public class MainController {
         cargarDesdeBaseDeDatos();
     }
 
+    // CONECTAR Y CARGAR
     private void cargarDesdeBaseDeDatos() {
         try {
             clientes.setAll(clienteDAO.listarTodos());
@@ -165,7 +168,11 @@ public class MainController {
     }
 
     private double descuentoDe(Cliente cliente) {
-        return contarEquipos(cliente) >= CANTIDAD_PARA_DESCUENTO ? DESCUENTO : 0.0;
+        if (contarEquipos(cliente) >= CANTIDAD_PARA_DESCUENTO) {
+            return DESCUENTO;
+        } else {
+            return 0.0;
+        }
     }
 
     private double valorFinal(EquipoAudiovisual equipo) {
@@ -174,7 +181,12 @@ public class MainController {
 
     private String descuentoComoTexto(Cliente cliente) {
         double descuento = descuentoDe(cliente);
-        return descuento > 0 ? String.format("%.0f %%", descuento * 100) : "—";
+        if (descuento > 0) {
+            int porcentaje = (int) (descuento * 100);
+            return porcentaje + " %";
+        } else {
+            return "—";
+        }
     }
 
     @FXML
@@ -188,6 +200,7 @@ public class MainController {
         boxVideo.setDisable(!PantallaProyeccion.TIPO.equals(tipo));
     }
 
+    // BOTONES
     @FXML
     private void Agregar() {
         try {
