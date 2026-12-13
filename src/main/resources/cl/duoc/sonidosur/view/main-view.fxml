@@ -105,8 +105,8 @@
                                 <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" />
                             </columnConstraints>
                             <children>
-                                <Label text="Cant. focos" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                <TextField fx:id="txtFocos" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Consumo" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtConsumoLuz" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                                 <Label text="Tipo de luz" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                                 <ComboBox fx:id="cmbTipoLuz" maxWidth="1.7976931348623157E308" promptText="Seleccionar" GridPane.columnIndex="1" GridPane.rowIndex="1" />

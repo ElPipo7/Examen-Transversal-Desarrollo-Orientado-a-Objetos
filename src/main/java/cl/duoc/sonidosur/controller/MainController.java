@@ -47,7 +47,7 @@ public class MainController {
 
     @FXML private VBox boxSonido, boxIluminacion, boxVideo;
 
-    @FXML private TextField txtPotencia, txtFocos, txtPulgadas;
+    @FXML private TextField txtPotencia, txtConsumoLuz, txtPulgadas;
 
     @FXML private ComboBox<String> cmbTipoSistema, cmbTipoLuz, cmbResolucion;
 
@@ -88,7 +88,7 @@ public class MainController {
         cmbCliente.setItems(clientes);
         txtPotencia.setPromptText("Watts, ej: 2000");
         cmbTipoSistema.setItems(FXCollections.observableArrayList(SistemaSonido.TIPOS_SISTEMA));
-        txtFocos.setPromptText("Consumo en Watts, ej: 500");
+        txtConsumoLuz.setPromptText("Consumo en Watts, ej: 500");
         txtPulgadas.setPromptText("50 a 300");
 
         tblEquipos.setItems(equiposVisibles);
@@ -264,7 +264,7 @@ public class MainController {
         txtDias.clear();
         txtPotencia.clear();
         cmbTipoSistema.setValue(null);
-        txtFocos.clear();
+        txtConsumoLuz.clear();
         txtPulgadas.clear();
         cmbTipo.setValue(null);
         cmbCliente.setValue(null);
@@ -450,7 +450,7 @@ public class MainController {
             cmbTipoSistema.setValue(s.getTipoSistema());
         } else if (e instanceof IluminacionEscenica) {
             IluminacionEscenica i = (IluminacionEscenica) e;
-            txtFocos.setText(String.valueOf(i.getConsumoElectricoWatts()));
+            txtConsumoLuz.setText(String.valueOf(i.getConsumoElectricoWatts()));
             cmbTipoLuz.setValue(i.getTipoTecnologia());
         } else if (e instanceof PantallaProyeccion) {
             PantallaProyeccion p = (PantallaProyeccion) e;
@@ -484,7 +484,7 @@ public class MainController {
             return new SistemaSonido(codigo, marca, modelo, dias, cliente, potencia, tipoSistema);
         }
         if (IluminacionEscenica.TIPO.equals(tipo)) {
-            int consumo = leerEntero(txtFocos, "Consumo eléctrico (W)");
+            int consumo = leerEntero(txtConsumoLuz, "Consumo eléctrico (W)");
             String tecnologia = leerLista(cmbTipoLuz, "Tipo de luz");
             return new IluminacionEscenica(codigo, marca, modelo, dias, cliente, tecnologia, consumo);
         }
