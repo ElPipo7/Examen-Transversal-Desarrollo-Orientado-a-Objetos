@@ -105,6 +105,17 @@ public class MainController {
         cmbEstado.setValue(EquipoAudiovisual.ESTADOS_VALIDOS[0]);
         cmbEstado.setDisable(true);
 
+        tblClientes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, nuevo) -> {
+            actualizarResumen();
+            if (nuevo != null) {
+                txtRutCliente.setText(rutConGuion(nuevo.getRut()));
+                txtRutCliente.setDisable(true);
+                txtNombreCliente.setText(nuevo.getNombre());
+                txtTelefonoCliente.setText(nuevo.getTelefono());
+                txtCorreoCliente.setText(nuevo.getCorreo());
+            }
+        });
+
         cargarDesdeBaseDeDatos();
     }
 
@@ -231,7 +242,6 @@ public class MainController {
             return;
         }
 
-        // Confirmación obligatoria antes de eliminar (RF5)
         Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
         alerta.setTitle("Confirmar eliminación");
         alerta.setHeaderText("¿Está seguro de eliminar el equipo " + seleccionado.getCodigoInventario() + "?");
@@ -354,6 +364,41 @@ public class MainController {
         } catch (SQLException ex) {
             mostrarError("Error de base de datos al eliminar cliente: " + ex.getMessage());
         }
+    }
+
+    @FXML
+    private void EditarCliente() {
+        Cliente seleccionado = tblClientes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarError("Seleccione un cliente de la tabla para editarlo.");
+            return;
+        }
+        try {
+            Cliente actualizado = new Cliente(
+                    seleccionado.getRut(),
+                    txtNombreCliente.getText(),
+                    txtTelefonoCliente.getText(),
+                    txtCorreoCliente.getText()
+            );
+            clienteDAO.actualizar(actualizado);
+
+            limpiarFormularioCliente();
+            cargarDesdeBaseDeDatos();
+            mostrarOk("Cliente " + actualizado.getNombre() + " actualizado en MySQL.");
+        } catch (IllegalArgumentException ex) {
+            mostrarError(ex.getMessage());
+        } catch (SQLException ex) {
+            mostrarError("Error de base de datos al actualizar cliente: " + ex.getMessage());
+        }
+    }
+
+    private void limpiarFormularioCliente() {
+        txtRutCliente.clear();
+        txtRutCliente.setDisable(false);
+        txtNombreCliente.clear();
+        txtTelefonoCliente.clear();
+        txtCorreoCliente.clear();
+        tblClientes.getSelectionModel().clearSelection();
     }
 
     @FXML
@@ -514,16 +559,6 @@ public class MainController {
             throw new IllegalArgumentException("Seleccione una opción de la lista «" + nombreCampo + "».");
         }
         return combo.getValue();
-    }
-
-    private String leerOpcion(TextField campo, String nombreCampo, String[] validas) {
-        String texto = campo.getText().trim();
-        for (String valida : validas) {
-            if (valida.equalsIgnoreCase(texto)) {
-                return valida;
-            }
-        }
-        throw new IllegalArgumentException("«" + nombreCampo + "» debe ser: " + String.join(", ", validas) + ".");
     }
 
     private Cliente leerCliente() {

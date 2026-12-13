@@ -65,5 +65,17 @@ public class ClienteDAO {
             ps.executeUpdate();
         }
     }
+
+    public void actualizar(Cliente cliente) throws SQLException {
+        String sql = "UPDATE CLIENTE SET nombre = ?, telefono = ?, correo = ? WHERE rut = ?";
+        try (Connection conn = ConexionDB.obtenerConexion();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, cliente.getNombre());
+            ps.setString(2, cliente.getTelefono());
+            ps.setString(3, cliente.getCorreo());
+            ps.setString(4, cliente.getRut());
+            ps.executeUpdate();
+        }
+    }
 }
 

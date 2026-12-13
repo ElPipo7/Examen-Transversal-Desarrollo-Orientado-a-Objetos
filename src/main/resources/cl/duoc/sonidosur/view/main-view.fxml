@@ -4,11 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<!-- Ajusta fx:controller al paquete real de tu proyecto -->
-
 <BorderPane prefHeight="900.0" prefWidth="1100.0" styleClass="root-pane" stylesheets="@css/estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.sonidosur.controller.MainController">
-
-    <!-- ============ ARRIBA: título ============ -->
     <top>
         <HBox alignment="CENTER_LEFT" styleClass="barra-titulo">
             <padding>
@@ -246,6 +242,7 @@
                     <children>
                         <Button fx:id="btnVerEquiposCliente" onAction="#VerEquiposCliente" text="Ver equipos del cliente" />
                         <Button fx:id="btnVerTodos" onAction="#VerTodos" text="Ver todos los equipos" />
+                        <Button fx:id="btnEditarCliente" onAction="#EditarCliente" styleClass="boton-principal" text="Editar cliente" />
                         <Button fx:id="btnEliminarCliente" onAction="#EliminarCliente" styleClass="boton-peligro" text="Eliminar cliente" />
                     </children>
                 </HBox>
@@ -253,7 +250,6 @@
         </VBox>
     </center>
 
-    <!-- ============ ABAJO: mensajes y resumen ============ -->
     <bottom>
         <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="barra-estado">
             <padding>
